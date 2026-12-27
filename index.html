@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glyphydoodle — Font tester</title>
+  <meta name="description" content="Glyphydoodle is a browser font tester. Type sample text, try fonts and styles, then inspect every glyph with its code point and Unicode name.">
+  <meta name="theme-color" content="#f2ecdf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e2552b'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' font-weight='700' text-anchor='middle' fill='%23fffdf7'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <div class="brand-text">
+        <h1>Glyphydoodle</h1>
+        <p class="tagline">A font tester for the web</p>
+      </div>
+    </div>
+    <p class="intro">Type a sample. Pick a font and style. Press <strong>Glyphydoodle</strong> to see every glyph with its code point and Unicode name.</p>
+  </header>
+
+  <main class="page">
+    <section class="studio" aria-label="Font tester">
+      <div class="toolbar" role="group" aria-label="Text controls">
+        <div class="control control-font">
+          <label for="fontSelect">Font</label>
+          <div class="font-row">
+            <select id="fontSelect"></select>
+            <button type="button" id="scanFonts" class="btn btn-ghost" hidden>Scan installed fonts</button>
+          </div>
+        </div>
+
+        <div class="control control-size">
+          <label for="sizeRange">Size <output id="sizeOut" for="sizeRange">48 px</output></label>
+          <input type="range" id="sizeRange" min="12" max="160" step="1" value="48">
+        </div>
+
+        <div class="control control-style">
+          <span class="label" id="styleLabel">Style</span>
+          <div class="segmented" role="group" aria-labelledby="styleLabel">
+            <button type="button" id="boldBtn" class="toggle toggle-bold" aria-pressed="false" aria-label="Bold" title="Bold">B</button>
+            <button type="button" id="italicBtn" class="toggle toggle-italic" aria-pressed="false" aria-label="Italic" title="Italic">I</button>
+            <button type="button" id="underlineBtn" class="toggle toggle-underline" aria-pressed="false" aria-label="Underline" title="Underline">U</button>
+          </div>
+        </div>
+
+        <button type="button" id="openGlyphs" class="btn btn-primary glyph-btn" aria-haspopup="dialog" title="See every glyph in your text">
+          Glyphydoodle <span class="count" id="glyphCount">0</span>
+        </button>
+      </div>
+      <p class="note" id="fontNote" aria-live="polite"></p>
+
+      <div class="sheet" id="sheet">
+        <div class="sheet-head">
+          <span class="sheet-label">Specimen</span>
+          <span class="sheet-meta" id="sheetMeta"></span>
+        </div>
+        <textarea id="editor" class="editor" aria-label="Sample text" placeholder="Type or paste your sample text here…" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="sheet-foot">
+          <span>Saved in this browser</span>
+          <span id="sheetStats"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Runs fully in your browser. Nothing is uploaded.</p>
+    <p>Unicode names: Unicode 15.0 character database.</p>
+  </footer>
+
+  <dialog id="glyphDialog" class="glyph-dialog" aria-labelledby="glyphTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="glyphTitle">Glyphydoodle</h2>
+        <p class="dialog-sub" id="glyphSubtitle"></p>
+      </div>
+      <button type="button" id="closeGlyphs" class="icon-btn" aria-label="Close glyph panel" title="Close">×</button>
+    </div>
+    <div class="glyph-grid" id="glyphGrid"></div>
+    <p class="dialog-foot" id="dialogFoot"></p>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
